@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=1240">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
-<meta name="description" content="Nexa OS v3.2. Zero-SUID, SELinux, cryptographic UKI boot, atomic Btrfs and the COSMIC desktop.">
-<title>Nexa OS v3.2 | Zero-Legacy Security. Instant Response.</title>
+<meta name="description" content="Nexa OS. Zero-SUID, SELinux, cryptographic UKI boot, atomic Btrfs and the COSMIC desktop.">
+<title>Nexa OS | Zero-Legacy Security. Instant Response.</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 11 1001 1001'%3E%3Crect x='11' y='11' width='1001' height='1001' rx='220' fill='%23050505'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M745 258 746 646 627 715 361 459 361 717 278 765 277 377 395 308 662 564 662 306ZM902 286 900 739 512 962 269 822 405 742 406 563 620 769 787 674 789 222ZM752 199 753 203 618 281 617 460 403 254 234 350 234 800 120 736 123 284 511 61ZM511 11 77 261 77 762 512 1012 946 762 946 261Z'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -165,7 +165,7 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
         </svg>
       </span>
       <a class="brand-name" href="#top">Nexa OS</a>
-      <span class="ver">3.2</span>
+      <span class="ver"></span>
     </div>
     <nav aria-label="Primary">
       <a href="#architecture">Architecture</a>
@@ -185,14 +185,14 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
         <!-- Starts the download with no landing page. The host may redirect to its CDN, and browsers ignore the download filename across origins. -->
         <a class="btn btn-primary shim" href="https://huggingface.co/datasets/saad-1122/nexa-os/resolve/main/Nexa-OS.iso" download="Nexa-OS.iso">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          Download Nexa-OS.iso (v3.2)
+          Download Nexa-OS.iso ()
         </a>
         <a class="btn btn-secondary shim" href="https://github.com/nexa-os-maker/nexa-os" target="_blank" rel="noopener noreferrer">Source Code</a>
       </div>
       <div class="rise" style="--i:3">
         <div class="oci">
           <span class="oci-label">OCI</span>
-          <code id="ociRef">ghcr.io/nexa-os-maker/nexa-os:3.2</code>
+          <code id="ociRef">ghcr.io/nexa-os-maker/nexa-os:</code>
           <button type="button" class="copy shim" id="copyButton" aria-label="Copy OCI image reference">Copy</button>
         </div>
       </div>
@@ -280,19 +280,19 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
     <div class="container">
       <div class="head reveal">
         <h2 id="specTitle">Specifications</h2>
-        <p>The v3.2 release at a glance.</p>
+        <p>The release at a glance.</p>
       </div>
       <div class="table-wrap reveal">
         <table aria-labelledby="specTitle">
           <tbody>
-            <tr><th scope="row">Release</th><td>Nexa OS v3.2</td></tr>
+            <tr><th scope="row">Release</th><td>Nexa OS</td></tr>
             <tr><th scope="row">Desktop environment</th><td>COSMIC (vanilla)</td></tr>
             <tr><th scope="row">Privilege model</th><td>Zero-SUID</td></tr>
             <tr><th scope="row">Access control</th><td>SELinux</td></tr>
             <tr><th scope="row">Boot</th><td>Signed Unified Kernel Image (UKI)</td></tr>
             <tr><th scope="row">Filesystem and updates</th><td>Btrfs, atomic</td></tr>
             <tr><th scope="row">Installation media</th><td>Hybrid ISO, <code>Nexa-OS.iso</code></td></tr>
-            <tr><th scope="row">Container image</th><td><code>ghcr.io/nexa-os-maker/nexa-os:3.2</code></td></tr>
+            <tr><th scope="row">Container image</th><td><code>ghcr.io/nexa-os-maker/nexa-os:</code></td></tr>
             <tr><th scope="row">Source code</th><td><a href="https://github.com/nexa-os-maker/nexa-os" target="_blank" rel="noopener noreferrer">github.com/nexa-os-maker/nexa-os</a></td></tr>
           </tbody>
         </table>
