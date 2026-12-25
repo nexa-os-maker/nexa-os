@@ -1,0 +1,102 @@
+name: Build Nexa OS
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: nexa-os-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/nexa-os-maker/nexa-os
+  BASE: ghcr.io/ublue-os/cosmic-nvidia-open:latest
+  BIB: quay.io/centos-bootc/bootc-image-builder:latest
+  HF_REPO: saad-1122/nexa-os
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker system prune -af
+          df -h /
+
+      - name: Verify base image
+        run: |
+          set -euo pipefail
+          skopeo inspect --no-tags "docker://${BASE}" > /dev/null
+
+      - name: Set version
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF_TYPE}" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME}"
+          else
+            VERSION="$(date -u +%Y%m%d).${GITHUB_RUN_NUMBER}"
+          fi
+          echo "VERSION=${VERSION}" >> "${GITHUB_ENV}"
+
+      - name: Build image
+        run: |
+          set -euo pipefail
+          sudo podman build --pull=always --format oci \
+            --label "org.opencontainers.image.version=${VERSION}" \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            -t "${IMAGE}:latest" -t "${IMAGE}:${VERSION}" -f Containerfile .
+
+      - name: Push to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "${GHCR_TOKEN}" | sudo podman login ghcr.io -u "${GITHUB_ACTOR}" --password-stdin
+          sudo podman push "${IMAGE}:${VERSION}"
+          sudo podman push "${IMAGE}:latest"
+
+      - name: Build ISO
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          # A custom kickstart keeps disk selection interactive (default ISO is unattended)
+          printf '%s\n' '[customizations.installer.kickstart]' 'contents = "graphical"' > config.toml
+          sudo podman run --rm --privileged --pull=newer \
+            --security-opt label=type:unconfined_t \
+            -v "${PWD}/output:/output" \
+            -v "${PWD}/config.toml:/config.toml:ro" \
+            -v /var/lib/containers/storage:/var/lib/containers/storage \
+            "${BIB}" --type anaconda-iso --rootfs btrfs "${IMAGE}:latest"
+          sudo mv output/bootiso/install.iso Nexa-OS.iso
+          sudo chown "$(id -u):$(id -g)" Nexa-OS.iso
+          sha256sum Nexa-OS.iso > Nexa-OS.iso.sha256
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Upload to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_XET_HIGH_PERFORMANCE: "1"
+        run: |
+          set -euo pipefail
+          pip install --quiet "huggingface_hub>=1,<2"
+          for f in Nexa-OS.iso Nexa-OS.iso.sha256; do
+            huggingface-cli upload "${HF_REPO}" "${f}" "${f}" --repo-type dataset \
+              --commit-message "Nexa OS ${VERSION}"
+          done
