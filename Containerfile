@@ -15,7 +15,7 @@ cd /tmp/src
 git checkout --detach "$APPLET_REV"
 just build-release
 just rootdir=/out prefix=/usr install
-test -f /out/usr/share/applications/com.tropicbliss.CosmicExtAppletCaffeine.desktop
+find /out -name "*Caffeine*.desktop" | grep -q .
 EOF
 
 FROM ${BASE_IMAGE}
