@@ -269,13 +269,6 @@ systemctl disable rpm-ostreed-automatic.timer || true
 
 # after all dnf calls: copr and repo resolution need the Fedora ID
 sed -i -e 's/^NAME=.*/NAME="Nexa OS"/' -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Nexa OS (Atomic COSMIC Edition)"/' /usr/lib/os-release
-cat >> /usr/lib/os-release <<'OS'
-NAME="Nexa OS"
-PRETTY_NAME="Nexa OS (Atomic COSMIC Edition)"
-ID=nexaos
-ID_LIKE="fedora"
-HOME_URL="https://github.io"
-OS
 
 KVER="$(basename "$(dirname "$(ls /usr/lib/modules/*/vmlinuz | sort -V | tail -n1)")")"
 DRACUT_NO_XATTR=1 dracut --no-hostonly --reproducible --add ostree --kver "$KVER" \
