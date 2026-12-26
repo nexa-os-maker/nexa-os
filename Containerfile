@@ -268,7 +268,7 @@ systemctl --global enable nexa-desktop-init.service
 systemctl disable rpm-ostreed-automatic.timer || true
 
 # after all dnf calls: copr and repo resolution need the Fedora ID
-sed -i -E '/^(NAME|PRETTY_NAME|ID|ID_LIKE|HOME_URL)=/d' /usr/lib/os-release
+sed -i -e 's/^NAME=.*/NAME="Nexa OS"/' -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Nexa OS (Atomic COSMIC Edition)"/' /usr/lib/os-release
 cat >> /usr/lib/os-release <<'OS'
 NAME="Nexa OS"
 PRETTY_NAME="Nexa OS (Atomic COSMIC Edition)"
