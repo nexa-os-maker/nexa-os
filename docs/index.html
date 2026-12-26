@@ -2,17 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<!-- Before publishing: (1) Test the ISO download and GitHub links in a browser; they were not verified. (2) Check feature cards and specification rows against the repository README; they are based on the project brief only. -->
-<meta name="viewport" content="width=1240">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#050505">
-<meta name="description" content="Nexa OS. Zero-SUID, SELinux, cryptographic UKI boot, atomic Btrfs and the COSMIC desktop.">
+<meta name="theme-color" content="#09090b">
+<meta name="description" content="Nexa OS is an atomic Linux system exclusively for x86_64 desktop and workstation PCs, with COSMIC, run0, SELinux and rollback.">
 <title>Nexa OS | Zero-Legacy Security. Instant Response.</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='11 11 1001 1001'%3E%3Crect x='11' y='11' width='1001' height='1001' rx='220' fill='%23050505'/%3E%3Cpath fill='%23fff' fill-rule='evenodd' d='M745 258 746 646 627 715 361 459 361 717 278 765 277 377 395 308 662 564 662 306ZM902 286 900 739 512 962 269 822 405 742 406 563 620 769 787 674 789 222ZM752 199 753 203 618 281 617 460 403 254 234 350 234 800 120 736 123 284 511 61ZM511 11 77 261 77 762 512 1012 946 762 946 261Z'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://nexa-os-maker.github.io/nexa-os/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nexa OS">
+<meta property="og:title" content="Nexa OS | Zero-Legacy Security. Instant Response.">
+<meta property="og:description" content="Nexa OS is an atomic Linux system exclusively for x86_64 desktop and workstation PCs, with COSMIC, run0, SELinux and rollback.">
+<meta property="og:url" content="https://nexa-os-maker.github.io/nexa-os/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201024%201024%27%3E%3Crect%20width%3D%271024%27%20height%3D%271024%27%20rx%3D%27220%27%20fill%3D%27%2309090b%27/%3E%3Cpath%20fill%3D%27%23f4f4f6%27%20fill-rule%3D%27evenodd%27%20d%3D%27M512%2011%2077%20261%2077%20762%20512%201012%20947%20763%20947%20261ZM745%20259%20746%20647%20627%20715%20361%20459%20361%20717%20278%20765%20278%20376%20396%20309%20662%20565%20663%20306ZM902%20286%20902%20738%20512%20962%20270%20822%20406%20743%20406%20564%20621%20770%20789%20674%20790%20222ZM754%20201%20618%20280%20618%20460%20402%20254%20234%20350%20234%20801%20121%20737%20122%20286%20512%2062Z%27/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#050505;--card:#0b0b0e;--line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.2);
-  --text:#fff;--muted:#8e8e93;
+  --bg:#09090b;--card:#111114;--line:#27272a;--line-strong:#52525b;
+  --text:#f4f4f6;--muted:#94a3b8;
   --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono","JetBrains Mono",Consolas,monospace;
   --ease:cubic-bezier(.16,1,.3,1);
@@ -22,24 +28,26 @@
 /* Base */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg)}
-body{min-width:1240px;font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font-family:var(--sans);font-size:16px;line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 h1,h2,h3{text-wrap:balance}
 p{text-wrap:pretty}
 :focus-visible{outline:2px solid var(--text);outline-offset:3px}
 ::selection{background:var(--text);color:var(--bg)}
-.container{width:1200px;margin:0 auto}
+.container{width:min(1200px,100% - 80px);margin:0 auto}
 .skip{position:absolute;left:16px;top:-60px;z-index:100;padding:8px 14px;background:var(--text);color:var(--bg);border-radius:8px}
 .skip:focus{top:12px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* Header */
-header{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:50;background:rgba(9,9,11,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .bar{height:68px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:36px;height:36px;display:block;padding:4px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-.logo svg{display:block;width:100%;height:100%;object-fit:contain}
+.logo{width:36px;height:36px;display:block;padding:5px;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.logo svg{display:block;width:100%;height:100%}
+.hero-mark{display:block;width:88px;height:88px;margin:0 auto 32px}
+.badge{display:inline-block;margin-bottom:24px;padding:6px 14px;border:1px solid var(--line-strong);border-radius:999px;font:600 12px/1.5 var(--mono);color:var(--text)}
 .brand-name{font-size:16px;font-weight:650;letter-spacing:-.015em}
 .ver{margin-left:-4px;font-size:var(--t-small);color:var(--muted);font-variant-numeric:tabular-nums}
 nav{display:flex;gap:8px;font-size:14px;font-weight:500}
@@ -48,13 +56,13 @@ nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
 nav a:last-child{margin-right:-14px}
 
 /* Hero */
-.hero{text-align:center;padding:152px 0 136px;background:radial-gradient(ellipse 760px 420px at 50% 0,rgba(255,255,255,.055),transparent 70%)}
+.hero{text-align:center;padding:96px 0 112px;background:radial-gradient(ellipse 760px 420px at 50% 0,rgba(255,255,255,.055),transparent 70%)}
 .rise{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
 h1{font-size:var(--t-display);line-height:1;letter-spacing:-.05em;font-weight:800}
 h1 span{display:block;padding-bottom:.04em}
 h1 span+span{color:var(--muted);font-weight:700}
-.lead{width:620px;margin:28px auto 0;font-size:var(--t-lead);line-height:1.55;letter-spacing:-.01em;color:var(--muted);text-wrap:balance}
-.actions{display:flex;justify-content:center;gap:12px;margin-top:44px}
+.lead{max-width:620px;margin:28px auto 0;font-size:var(--t-lead);line-height:1.55;letter-spacing:-.01em;color:var(--muted);text-wrap:balance}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:44px}
 
 /* Buttons */
 .shim{position:relative;overflow:hidden;isolation:isolate;--sheen:rgba(255,255,255,.14)}
@@ -70,9 +78,9 @@ h1 span+span{color:var(--muted);font-weight:700}
 .btn-secondary:hover{border-color:var(--line-strong)}
 .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
 .btn-primary:hover svg{transform:translateY(2px)}
-.oci{display:inline-flex;align-items:center;gap:14px;margin-top:24px;padding:5px 5px 5px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:var(--t-small)/1 var(--mono)}
+.oci{display:inline-flex;align-items:center;gap:14px;margin-top:10px;padding:5px 5px 5px 20px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:var(--t-small)/1 var(--mono)}
 .oci-label{color:var(--muted)}
-.copy{min-width:96px;height:32px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:600 12px/1 var(--sans);transition:border-color .2s var(--ease),transform .15s var(--ease)}
+.copy{flex:none;min-width:96px;height:32px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font:600 12px/1 var(--sans);transition:border-color .2s var(--ease),transform .15s var(--ease)}
 .copy:hover{border-color:var(--line-strong)}
 .copy:active{transform:scale(.95)}
 
@@ -80,7 +88,7 @@ h1 span+span{color:var(--muted);font-weight:700}
 section.block{padding:120px 0 128px;border-top:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
 h2{margin-left:-.04em;font-size:var(--t-h2);line-height:1.05;letter-spacing:-.038em;font-weight:750}
-.head p{width:392px;font-size:16px;line-height:1.55;color:var(--muted)}
+.head p{max-width:392px;font-size:16px;line-height:1.55;color:var(--muted)}
 
 /* Bento */
 .bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
@@ -94,6 +102,10 @@ h2{margin-left:-.04em;font-size:var(--t-h2);line-height:1.05;letter-spacing:-.03
 .c7{grid-column:span 7}
 h3{margin-bottom:10px;font-size:var(--t-h3);line-height:1.25;letter-spacing:-.025em;font-weight:650}
 .card>p{max-width:46ch;color:var(--muted);font-size:var(--t-body);line-height:1.6}
+.warn{max-width:60ch;margin:20px auto 0;padding:10px 16px;border:1px solid var(--line-strong);border-radius:10px;font-size:var(--t-small);text-align:center}
+.switch-note{margin-top:32px;font-size:var(--t-small);color:var(--muted)}
+.oci{max-width:100%;text-align:left}
+.oci code{min-width:0;overflow-wrap:anywhere;line-height:1.6}
 .visual{margin-top:auto;padding-top:32px}
 .term{padding:16px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font:var(--t-small)/1.9 var(--mono);overflow-wrap:anywhere}
 .term i{display:block;font-style:normal;color:var(--muted)}
@@ -101,7 +113,7 @@ h3{margin-bottom:10px;font-size:var(--t-h3);line-height:1.25;letter-spacing:-.02
 .chain li{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:500}
 .chain li span{font-size:var(--t-small);font-weight:400;color:var(--muted)}
 .chain li.key{border-color:var(--line-strong);background:rgba(255,255,255,.04)}
-.pipe{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:12px;font:12px var(--mono)}
+.pipe{min-width:0;display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:12px;font:12px var(--mono)}
 .node{padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .wire{position:relative;height:1px;background:var(--line);overflow:hidden}
 .wire::after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,var(--text),transparent);animation:travel 2.6s linear infinite}
@@ -125,9 +137,9 @@ th,td{height:64px;padding:16px 36px;border-bottom:1px solid var(--line);vertical
 tbody tr:last-child>*{border-bottom:0}
 tbody tr{transition:background-color .2s var(--ease)}
 tbody tr:hover{background:rgba(255,255,255,.03)}
-tbody th{width:360px;font-weight:450;color:var(--muted)}
+tbody th{width:280px;font-weight:450;color:var(--muted)}
 td{font-weight:500}
-td code{font:400 var(--t-small) var(--mono)}
+td code{font:400 var(--t-small) var(--mono);overflow-wrap:anywhere}
 td a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line-strong);transition:text-decoration-color .2s var(--ease)}
 td a:hover{text-decoration-color:var(--text)}
 
@@ -137,6 +149,39 @@ footer{padding:48px 0 56px;border-top:1px solid var(--line);font-size:14px}
 .foot-links{display:flex;gap:32px}
 .foot-links a{transition:color .2s var(--ease)}
 .foot-links a:hover{color:var(--text)}
+
+/* Responsive */
+@media (max-width:980px){
+  :root{--t-display:64px}
+  .c5,.c7{grid-column:1/-1}
+  .card{min-height:0}
+  .head{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media (max-width:640px){
+  :root{--t-display:42px;--t-h2:34px;--t-lead:17px}
+  .container{width:calc(100% - 32px)}
+  nav a[href^="#"]{display:none}
+  nav a{padding:10px}
+  .hero{padding:56px 0 72px}
+  .hero-mark{width:72px;height:72px}
+  .actions{flex-direction:column}
+  .btn{justify-content:center}
+  .oci{display:flex;flex-direction:column;align-items:stretch;border-radius:14px;padding:12px}
+  .copy{height:44px}
+  section.block{padding:72px 0}
+  .card{padding:24px}
+  .snaps{grid-template-columns:1fr}
+  .pipe{gap:8px;font-size:11px}
+  .node{padding:8px}
+  table,tbody,tr,th,td{display:block}
+  th,td{height:auto;padding:4px 20px;border:0}
+  tbody th{width:auto;padding-top:16px}
+  tbody td{padding-bottom:16px}
+  tbody tr{border-bottom:1px solid var(--line)}
+  tbody tr:last-child{border-bottom:0}
+  .foot{flex-direction:column;gap:20px}
+  .foot-links{flex-wrap:wrap;justify-content:center;gap:20px}
+}
 
 /* Motion */
 .js .reveal{opacity:0;translate:0 20px}
@@ -159,18 +204,13 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
 <header>
   <div class="container bar">
     <div class="brand">
-      <span class="logo">
-        <svg viewBox="11 11 1001 1001" role="img" aria-label="Nexa OS logo">
-          <path fill="#fff" fill-rule="evenodd" d="M745 258 746 646 627 715 361 459 361 717 278 765 277 377 395 308 662 564 662 306ZM902 286 900 739 512 962 269 822 405 742 406 563 620 769 787 674 789 222ZM752 199 753 203 618 281 617 460 403 254 234 350 234 800 120 736 123 284 511 61ZM511 11 77 261 77 762 512 1012 946 762 946 261Z"/>
-        </svg>
-      </span>
+      <span class="logo"><svg class="" viewBox="0 0 1024 1024" role="img" aria-label="Nexa OS logo"><path fill="currentColor" fill-rule="evenodd" d="M512 11 77 261 77 762 512 1012 947 763 947 261ZM745 259 746 647 627 715 361 459 361 717 278 765 278 376 396 309 662 565 663 306ZM902 286 902 738 512 962 270 822 406 743 406 564 621 770 789 674 790 222ZM754 201 618 280 618 460 402 254 234 350 234 801 121 737 122 286 512 62Z"/></svg></span>
       <a class="brand-name" href="#top">Nexa OS</a>
-      <span class="ver"></span>
     </div>
     <nav aria-label="Primary">
       <a href="#architecture">Architecture</a>
       <a href="#specifications">Specifications</a>
-      <a href="https://github.com/nexa-os-maker/nexa-os/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <a href="https://huggingface.co/datasets/saad-1122/nexa-os" target="_blank" rel="noopener noreferrer">Hugging Face</a>
       <a href="https://github.com/nexa-os-maker/nexa-os" target="_blank" rel="noopener noreferrer">GitHub</a>
     </nav>
   </div>
@@ -179,21 +219,23 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
 <main id="main">
   <div class="hero" id="top">
     <div class="container">
+      <svg class="hero-mark rise" viewBox="0 0 1024 1024" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M512 11 77 261 77 762 512 1012 947 763 947 261ZM745 259 746 647 627 715 361 459 361 717 278 765 278 376 396 309 662 565 663 306ZM902 286 902 738 512 962 270 822 406 743 406 564 621 770 789 674 790 222ZM754 201 618 280 618 460 402 254 234 350 234 801 121 737 122 286 512 62Z"/></svg>
+      <p class="badge rise">x86_64 Desktop &amp; Workstation PCs only</p>
       <h1 class="rise" style="--i:0"><span>Zero-Legacy Security.</span> <span>Instant Response.</span></h1>
-      <p class="lead rise" style="--i:1">Zero SUID binaries, SELinux, signed boot images and atomic Btrfs, with the COSMIC desktop on top.</p>
+      <p class="lead rise" style="--i:1">An atomic Linux system built exclusively for x86_64 desktop and workstation PCs. sudo is gone, SELinux is enforcing, and if an update goes wrong you can roll it back.</p>
       <div class="actions rise" style="--i:2">
-        <!-- Starts the download with no landing page. The host may redirect to its CDN, and browsers ignore the download filename across origins. -->
-        <a class="btn btn-primary shim" href="https://huggingface.co/datasets/saad-1122/nexa-os/resolve/main/Nexa-OS.iso" download="Nexa-OS.iso">
+        <a class="btn btn-primary shim" href="https://huggingface.co/datasets/saad-1122/nexa-os/resolve/main/Nexa-OS.iso?download=true">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16"/></svg>
-          Download Nexa-OS.iso ()
+          Download ISO
         </a>
-        <a class="btn btn-secondary shim" href="https://github.com/nexa-os-maker/nexa-os" target="_blank" rel="noopener noreferrer">Source Code</a>
+        <a class="btn btn-secondary shim" href="https://github.com/nexa-os-maker/nexa-os" target="_blank" rel="noopener noreferrer">Read the source</a>
       </div>
-      <div class="rise" style="--i:3">
+      <p class="warn rise" style="--i:3"><strong>Back up first.</strong> The installer is set to erase every drive it finds. Unplug any disk you want to keep.</p>
+      <div class="rise" style="--i:4">
+        <p class="switch-note">Already on a bootc system? Switch without the ISO, then reboot.</p>
         <div class="oci">
-          <span class="oci-label">OCI</span>
-          <code id="ociRef">ghcr.io/nexa-os-maker/nexa-os:</code>
-          <button type="button" class="copy shim" id="copyButton" aria-label="Copy OCI image reference">Copy</button>
+          <code id="ociRef">sudo bootc switch ghcr.io/nexa-os-maker/nexa-os:latest</code>
+          <button type="button" class="copy shim" id="copyButton" aria-label="Copy switch command">Copy</button>
         </div>
       </div>
       <span class="sr-only" id="copyStatus" role="status"></span>
@@ -204,72 +246,63 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
     <div class="container">
       <div class="head reveal">
         <h2 id="archTitle">Architecture</h2>
-        <p>Six decisions that shape the system, from the first boot instruction to the desktop.</p>
+        <p>Six choices that shape how Nexa OS starts, runs and recovers.</p>
       </div>
       <div class="bento">
         <article class="card c7 reveal">
-          <h3>Zero-SUID &amp; SELinux</h3>
-          <p>No set-user-ID binaries to escalate through, and SELinux mandatory access control to confine what processes can touch.</p>
+          <h3>Updates you can undo</h3>
+          <p>Updates download in the background and apply when you reboot. If one misbehaves, GRUB2 and bootc still have your previous system. A reproducible Dracut initramfs, compressed with LZ4, unpacks quickly at startup.</p>
           <div class="visual">
-            <div class="term">
-              <i># Check it on a running system</i>
-              $ find / -xdev -perm -4000 -type f<br>
-              $ getenforce
-            </div>
+            <ul class="snaps">
+              <li>Current<span>The system you booted</span></li>
+              <li>Previous<span>One rollback away</span></li>
+              <li>Staged<span>Applies on reboot</span></li>
+            </ul>
+            <p class="note">Go back with <code>run0 bootc rollback</code>, then reboot.</p>
           </div>
         </article>
 
         <article class="card c5 reveal" style="--d:90ms">
-          <h3>Cryptographic UKI Boot</h3>
-          <p>Kernel, initrd and command line are sealed into one signed Unified Kernel Image.</p>
+          <h3>Room for your game under load</h3>
+          <p>ananicy-cpp runs from the start with CachyOS rules, so known games and apps get sensible CPU priority. The latency-aware <code>scx_lavd</code> scheduler is included for when you want more.</p>
           <div class="visual">
-            <ol class="chain">
-              <li>UEFI firmware <span>verifies</span></li>
-              <li class="key">Signed UKI <span>boots</span></li>
-              <li>Nexa OS <span>runs</span></li>
-            </ol>
+            <div class="term"><i># Turn on scx_lavd until you press Ctrl+C</i>$ run0 scx_lavd</div>
           </div>
         </article>
 
         <article class="card c5 reveal">
-          <h3>Low-Latency Engine</h3>
-          <p>Tuned to favor quick response to input, so the desktop stays fluid while work runs in the background.</p>
+          <h3>Uploads that leave room for ping</h3>
+          <p>BBR paces what you send by measuring the connection, and the <code>fq</code> scheduler spaces packets out. A big upload is less likely to clog your own machine's queue. Your router and provider still matter.</p>
           <div class="visual">
-            <div class="pipe" role="img" aria-label="Input, then schedule, then respond">
-              <span class="node">input</span><span class="wire"></span>
-              <span class="node">schedule</span><span class="wire"></span>
-              <span class="node">respond</span>
+            <div class="pipe" role="img" aria-label="app, then BBR, then fq">
+              <span class="node">app</span><span class="wire"></span>
+              <span class="node">BBR</span><span class="wire"></span>
+              <span class="node">fq</span>
             </div>
           </div>
         </article>
 
         <article class="card c7 reveal" style="--d:90ms">
-          <h3>Pure Vanilla COSMIC</h3>
-          <p>The COSMIC desktop as its upstream authors ship it, with tiling built in and no extra theming layers.</p>
+          <h3>No sudo to attack</h3>
+          <p>Admin tasks go through systemd's <code>run0</code>, which starts them in a clean environment. Typing <code>sudo</code> still works and hands off to run0. SELinux is enforcing and firewalld is on. Setuid bits are stripped, apart from a few system helpers such as pkexec.</p>
           <div class="visual">
-            <div class="desk" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+            <div class="term"><i># Check it on a running system</i>$ getenforce<br>$ find /usr -xdev -type f -perm /6000</div>
           </div>
         </article>
 
         <article class="card c5 reveal">
-          <h3>Universal Hybrid ISO</h3>
-          <p>One image to write to a USB drive, burn to disc or attach to a virtual machine.</p>
+          <h3>More from your RAM and disk</h3>
+          <p>Up to 8 GB of LZ4-compressed swap in memory helps when RAM runs short. New data on <code>/var</code> is compressed with Btrfs <code>zstd:1</code>, and a monthly scrub checks it for corruption.</p>
           <div class="visual">
-            <div class="targets"><span>USB</span><span>DVD</span><span>VM</span></div>
-            <div class="term">$ sudo dd if=Nexa-OS.iso of=/dev/sdX bs=4M status=progress oflag=sync</div>
-            <p class="note">Replace sdX with your USB drive. Everything on that drive is erased.</p>
+            <div class="targets"><span>ZRAM LZ4</span><span>zstd:1</span><span>Scrub</span></div>
           </div>
         </article>
 
         <article class="card c7 reveal" style="--d:90ms">
-          <h3>Atomic Btrfs</h3>
-          <p>Updates apply as a whole or not at all, and Btrfs snapshots keep an earlier system state to return to.</p>
+          <h3>COSMIC, ready at first login</h3>
+          <p>The Rust-built COSMIC desktop with NVIDIA's open kernel modules (GTX 16 / RTX 20 series or newer). Dark mode and the Nexa wallpaper are set for you, a Caffeine toggle in the top panel keeps the screen awake, and Flatpak apps get GPU access.</p>
           <div class="visual">
-            <ul class="snaps">
-              <li>Current<span>The system you booted</span></li>
-              <li>Previous<span>Snapshot before update</span></li>
-              <li>Earlier<span>Retained history</span></li>
-            </ul>
+            <div class="desk" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
           </div>
         </article>
       </div>
@@ -280,20 +313,22 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
     <div class="container">
       <div class="head reveal">
         <h2 id="specTitle">Specifications</h2>
-        <p>The release at a glance.</p>
+        <p>What you get, and how to check it.</p>
       </div>
       <div class="table-wrap reveal">
         <table aria-labelledby="specTitle">
           <tbody>
             <tr><th scope="row">Release</th><td>Nexa OS</td></tr>
-            <tr><th scope="row">Desktop environment</th><td>COSMIC (vanilla)</td></tr>
-            <tr><th scope="row">Privilege model</th><td>Zero-SUID</td></tr>
-            <tr><th scope="row">Access control</th><td>SELinux</td></tr>
-            <tr><th scope="row">Boot</th><td>Signed Unified Kernel Image (UKI)</td></tr>
-            <tr><th scope="row">Filesystem and updates</th><td>Btrfs, atomic</td></tr>
-            <tr><th scope="row">Installation media</th><td>Hybrid ISO, <code>Nexa-OS.iso</code></td></tr>
-            <tr><th scope="row">Container image</th><td><code>ghcr.io/nexa-os-maker/nexa-os:</code></td></tr>
-            <tr><th scope="row">Source code</th><td><a href="https://github.com/nexa-os-maker/nexa-os" target="_blank" rel="noopener noreferrer">github.com/nexa-os-maker/nexa-os</a></td></tr>
+            <tr><th scope="row">Supported hardware</th><td>x86_64 desktop and workstation PCs only</td></tr>
+            <tr><th scope="row">Desktop</th><td>COSMIC, dark</td></tr>
+            <tr><th scope="row">Base</th><td>BlueBuild Fedora COSMIC, open NVIDIA</td></tr>
+            <tr><th scope="row">Boot</th><td>GRUB2, bootc, LZ4 Dracut initramfs</td></tr>
+            <tr><th scope="row">Security</th><td>run0, SELinux enforcing, firewalld</td></tr>
+            <tr><th scope="row">Storage</th><td>Btrfs, zstd:1 on /var, LZ4 ZRAM</td></tr>
+            <tr><th scope="row">Download</th><td><a href="https://huggingface.co/datasets/saad-1122/nexa-os" target="_blank" rel="noopener noreferrer">ISO on Hugging Face</a></td></tr>
+            <tr><th scope="row">Write to USB</th><td><code>sudo dd if=Nexa-OS.iso of=/dev/sdX bs=4M status=progress oflag=sync</code><br>Replace sdX with your USB drive. It will be erased.</td></tr>
+            <tr><th scope="row">Container image</th><td><code>ghcr.io/nexa-os-maker/nexa-os:latest</code></td></tr>
+            <tr><th scope="row">Audit the build</th><td><a href="https://github.com/nexa-os-maker/nexa-os/blob/main/Containerfile" target="_blank" rel="noopener noreferrer">Containerfile on GitHub</a></td></tr>
           </tbody>
         </table>
       </div>
@@ -307,7 +342,7 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
     <div class="foot-links">
       <a href="#architecture">Architecture</a>
       <a href="#specifications">Specifications</a>
-      <a href="https://github.com/nexa-os-maker/nexa-os/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+      <a href="https://huggingface.co/datasets/saad-1122/nexa-os" target="_blank" rel="noopener noreferrer">Hugging Face</a>
       <a href="https://github.com/nexa-os-maker/nexa-os" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </div>
@@ -344,7 +379,7 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     if (ok) {
       selection.removeAllRanges();
-      report('Copied', 'Image reference copied');
+      report('Copied', 'Command copied');
     } else {
       var keys = isMac ? 'Cmd+C' : 'Ctrl+C';
       report('Press ' + keys, 'Text selected. Press ' + keys + ' to copy');
@@ -354,7 +389,7 @@ div.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
   copyButton.addEventListener('click', function () {
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(ociRef.textContent).then(function () {
-        report('Copied', 'Image reference copied');
+        report('Copied', 'Command copied');
       }, legacyCopy);
     } else {
       legacyCopy();
